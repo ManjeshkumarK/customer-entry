@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Customer Entry</title>
+
 <style>
 body{
 font-family:Arial;
@@ -12,36 +13,49 @@ align-items:center;
 height:100vh;
 background:#f2f2f2;
 }
+
 .box{
 background:#fff;
 padding:30px;
 border-radius:10px;
 box-shadow:0 0 10px #ccc;
 }
-input{
+
+input,select{
 width:300px;
 padding:10px;
 font-size:18px;
+margin-bottom:15px;
 }
+
 button{
 width:100%;
 padding:10px;
-margin-top:15px;
 font-size:18px;
 cursor:pointer;
 }
 </style>
+
 </head>
 
 <body>
 
 <div class="box">
 
-<h2>Customer Name</h2>
+<h2>Customer Entry</h2>
 
-<input type="text" id="customer">
+<input type="text" id="customer" placeholder="Customer Name">
 
-<br><br>
+<select id="item">
+<option value="">Select Item</option>
+<option value="24x16 White Pillow">24x16 White Pillow</option>
+<option value="22x14 Color Pillow">22x14 Color Pillow</option>
+<option value="27x17 Cloud Pillow">27x17 Cloud Pillow</option>
+<option value="13x13 Cushion">13x13 Cushion</option>
+<option value="16x16 Cushion">16x16 Cushion</option>
+</select>
+
+<input type="number" id="qty" placeholder="Quantity">
 
 <button onclick="saveData()">Submit</button>
 
@@ -52,6 +66,8 @@ cursor:pointer;
 function saveData(){
 
 let customer=document.getElementById("customer").value;
+let item=document.getElementById("item").value;
+let qty=document.getElementById("qty").value;
 
 fetch("https://script.google.com/macros/s/AKfycbzL42u4N_QEYNavfpzJnGsFTBTKy3fEYt1ugZSEJwnXHM4ntVjdrmubo4XpGApS6CaxXA/exec",{
 
@@ -61,7 +77,10 @@ headers:{
 "Content-Type":"application/x-www-form-urlencoded"
 },
 
-body:"customer="+encodeURIComponent(customer)
+body:
+"customer="+encodeURIComponent(customer)+
+"&item="+encodeURIComponent(item)+
+"&qty="+encodeURIComponent(qty)
 
 })
 .then(res=>res.text())
@@ -70,6 +89,8 @@ body:"customer="+encodeURIComponent(customer)
 alert("Saved Successfully");
 
 document.getElementById("customer").value="";
+document.getElementById("item").selectedIndex=0;
+document.getElementById("qty").value="";
 
 });
 
